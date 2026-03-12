@@ -65,24 +65,26 @@ final class StatusItemController: NSObject {
             return
         }
 
-        let symbolName = appModel.sessionController.isRunning ? "record.circle.fill" : "circle.dotted"
+        let isRunning = appModel.sessionController.isRunning
+        let symbolName = isRunning ? "record.circle.fill" : "circle"
         let description = appModel.sessionController.isRunning ? "计时中" : "空闲"
         let configuration = NSImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
         let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: description)?
             .withSymbolConfiguration(configuration)
 
+        image?.isTemplate = !isRunning && !isShowingClickFeedback
         button.image = image
         button.contentTintColor = effectiveTintColor
         button.alphaValue = isShowingClickFeedback ? 0.78 : 1
         button.toolTip = appModel.sessionController.isRunning ? "左击结束本段，右击查看详情" : "左击开始计时，右击查看详情"
     }
 
-    private var effectiveTintColor: NSColor {
+    private var effectiveTintColor: NSColor? {
         if isShowingClickFeedback {
             return appModel.sessionController.isRunning ? .systemGreen : .labelColor
         }
 
-        return appModel.sessionController.isRunning ? .systemGreen : .secondaryLabelColor
+        return appModel.sessionController.isRunning ? .systemGreen : nil
     }
 
     @objc
