@@ -25,6 +25,10 @@ final class SessionController {
         currentSessionStart != nil
     }
 
+    var canUndoLastEvent: Bool {
+        !events.isEmpty
+    }
+
     func start(source: WorkEventSource) {
         guard currentSessionStart == nil else {
             return
@@ -60,6 +64,22 @@ final class SessionController {
         append(event)
     }
 
+    func removeLastEvent() {
+        guard !events.isEmpty else {
+            return
+        }
+
+        do {
+            events.removeLast()
+            try store.replaceAll(with: events)
+            refreshState()
+            lastErrorMessage = nil
+        } catch {
+            lastErrorMessage = "撤销失败：\(error.localizedDescription)"
+            loadEvents()
+        }
+    }
+
     private func append(_ event: WorkEvent) {
         do {
             try store.append(event)
@@ -74,9 +94,10 @@ final class SessionController {
 
     private func loadEvents() {
         do {
-            events = try store.loadEvents()
+            let result = try store.loadEvents()
+            events = result.events
             refreshState()
-            lastErrorMessage = nil
+            lastErrorMessage = result.warningMessage
         } catch {
             events = []
             currentSessionStart = nil

@@ -47,6 +47,22 @@ struct SessionControllerTests {
         #expect(controller.events.last?.type == .autoEnd)
         #expect(controller.events.last?.note == "Recovered on launch")
     }
+
+    @MainActor
+    @Test("可以撤销最后一条记录")
+    func removesLastEvent() {
+        let store = InMemoryEventStore(events: [
+            WorkEvent(timestamp: makeDate("2026-03-09T09:00:00Z"), type: .start, source: .menu),
+            WorkEvent(timestamp: makeDate("2026-03-09T10:00:00Z"), type: .end, source: .menu)
+        ])
+        let controller = SessionController(store: store, clock: { makeDate("2026-03-09T10:30:00Z") })
+
+        controller.removeLastEvent()
+
+        #expect(controller.events.count == 1)
+        #expect(controller.currentSessionStart == makeDate("2026-03-09T09:00:00Z"))
+        #expect(store.events.count == 1)
+    }
 }
 
 private final class InMemoryEventStore: WorkEventStore {
@@ -56,12 +72,16 @@ private final class InMemoryEventStore: WorkEventStore {
         self.events = events
     }
 
-    func loadEvents() throws -> [WorkEvent] {
-        events
+    func loadEvents() throws -> EventLoadResult {
+        EventLoadResult(events: events, warningMessage: nil)
     }
 
     func append(_ event: WorkEvent) throws {
         events.append(event)
+    }
+
+    func replaceAll(with events: [WorkEvent]) throws {
+        self.events = events
     }
 }
 

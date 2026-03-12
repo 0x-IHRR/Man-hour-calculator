@@ -53,6 +53,7 @@ protocol WorkCommandHandling: AnyObject {
 enum WorkSessionEndReason: Equatable, Sendable {
     case manual
     case automatic(note: String, recoveredOnLaunch: Bool)
+    case inProgress
 
     var badgeTitle: String? {
         switch self {
@@ -60,6 +61,8 @@ enum WorkSessionEndReason: Equatable, Sendable {
             return nil
         case .automatic(_, let recoveredOnLaunch):
             return recoveredOnLaunch ? "启动补齐" : "自动结束"
+        case .inProgress:
+            return "进行中"
         }
     }
 
@@ -69,6 +72,8 @@ enum WorkSessionEndReason: Equatable, Sendable {
             return nil
         case .automatic(let note, _):
             return note
+        case .inProgress:
+            return nil
         }
     }
 
@@ -78,6 +83,8 @@ enum WorkSessionEndReason: Equatable, Sendable {
             return false
         case .automatic(_, let recoveredOnLaunch):
             return recoveredOnLaunch
+        case .inProgress:
+            return false
         }
     }
 }

@@ -49,6 +49,24 @@ struct ReportServiceTests {
         #expect(summary.dailyBuckets[2].segments.count == 1)
         #expect(summary.dailyBuckets[2].segments.first?.endReason.badgeTitle == "自动结束")
     }
+
+    @Test("进行中的会话会实时计入本周汇总")
+    func includesOpenSessionInWeeklySummary() {
+        let calendar = testCalendar()
+        let service = ReportService(calendar: calendar)
+        let events = [
+            WorkEvent(timestamp: makeDate("2026-03-12T09:00:00Z"), type: .start, source: .menu)
+        ]
+
+        let summary = service.currentWeekSummary(
+            events: events,
+            now: makeDate("2026-03-12T10:30:00Z")
+        )
+
+        #expect(Int(summary.totalDuration) == Int(1.5 * 60 * 60))
+        #expect(summary.dailyBuckets[3].segments.count == 1)
+        #expect(summary.dailyBuckets[3].segments.first?.endReason.badgeTitle == "进行中")
+    }
 }
 
 private func testCalendar() -> Calendar {

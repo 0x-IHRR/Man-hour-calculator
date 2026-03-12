@@ -140,7 +140,7 @@ struct MenuBarRootView: View {
     }
 
     private var footerActions: some View {
-        HStack {
+        HStack(spacing: 12) {
             Button {
                 openSettings()
                 NSApp.activate(ignoringOtherApps: true)
@@ -150,6 +150,12 @@ struct MenuBarRootView: View {
             .buttonStyle(.plain)
 
             Spacer()
+
+            Button("撤销上一步") {
+                appModel.undoLastAction()
+            }
+            .buttonStyle(.plain)
+            .disabled(!appModel.sessionController.canUndoLastEvent)
 
             Button("退出") {
                 NSApp.terminate(nil)

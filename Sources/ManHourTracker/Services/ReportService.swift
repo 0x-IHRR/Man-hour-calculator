@@ -10,7 +10,7 @@ struct ReportService {
     func currentWeekSummary(events: [WorkEvent], now: Date = .now) -> WeeklySummary {
         let weekStart = calendar.startOfWeek(containing: now) ?? calendar.startOfDay(for: now)
         let weekBoundary = calendar.date(byAdding: .day, value: 7, to: weekStart) ?? now
-        let sessions = sessions(from: events)
+        let sessions = sessions(from: events, includeOpenSessionEndingAt: now)
         var builders = (0..<7).map { offset in
             DailyBucketBuilder(
                 date: calendar.date(byAdding: .day, value: offset, to: weekStart) ?? weekStart
@@ -65,7 +65,7 @@ struct ReportService {
         sessions(from: events).last(where: \.endReason.isRecoveredOnLaunch)
     }
 
-    func sessions(from events: [WorkEvent]) -> [WorkSession] {
+    func sessions(from events: [WorkEvent], includeOpenSessionEndingAt now: Date? = nil) -> [WorkSession] {
         var sessions: [WorkSession] = []
         var openStartEvent: WorkEvent?
 
@@ -102,6 +102,17 @@ struct ReportService {
                 )
                 openStartEvent = nil
             }
+        }
+
+        if let openStartEvent, let now, now > openStartEvent.timestamp {
+            sessions.append(
+                WorkSession(
+                    id: openStartEvent.id,
+                    startAt: openStartEvent.timestamp,
+                    endAt: now,
+                    endReason: .inProgress
+                )
+            )
         }
 
         return sessions

@@ -366,6 +366,10 @@
       "inputs" : [
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/JSONLinesEventStoreTests.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/ReportServiceTests.swift"
         },
         {
@@ -389,6 +393,7 @@
       "moduleName" : "ManHourTrackerTests",
       "moduleOutputPath" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/Modules/ManHourTrackerTests.swiftmodule",
       "objects" : [
+        "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/JSONLinesEventStoreTests.swift.o",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.swift.o",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/SessionControllerTests.swift.o"
       ],
@@ -450,6 +455,10 @@
       "outputs" : [
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/JSONLinesEventStoreTests.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.swift.o"
         },
         {
@@ -463,6 +472,7 @@
       ],
       "prepareForIndexing" : false,
       "sources" : [
+        "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/JSONLinesEventStoreTests.swift",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/ReportServiceTests.swift",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/SessionControllerTests.swift"
       ],
@@ -627,6 +637,7 @@
       "-package-name",
       "man_hour_calculator",
       "-c",
+      "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/JSONLinesEventStoreTests.swift",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/ReportServiceTests.swift",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/SessionControllerTests.swift",
       "-I",
@@ -962,6 +973,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/JSONLinesEventStoreTests.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.swift.o"
         },
         {
@@ -977,6 +992,10 @@
         {
           "kind" : "virtual",
           "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/JSONLinesEventStoreTests.swift"
         },
         {
           "kind" : "file",

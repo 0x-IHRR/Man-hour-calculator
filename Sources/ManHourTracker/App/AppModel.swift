@@ -84,6 +84,10 @@ final class AppModel: WorkCommandHandling {
         hotkeyService.updateShortcut(nextShortcut)
     }
 
+    func undoLastAction() {
+        sessionController.removeLastEvent()
+    }
+
     func clearErrors() {
         sessionController.lastErrorMessage = nil
         loginItemService.lastErrorMessage = nil

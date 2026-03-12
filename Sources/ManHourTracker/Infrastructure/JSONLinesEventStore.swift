@@ -1,8 +1,14 @@
 import Foundation
 
+struct EventLoadResult {
+    let events: [WorkEvent]
+    let warningMessage: String?
+}
+
 protocol WorkEventStore {
-    func loadEvents() throws -> [WorkEvent]
+    func loadEvents() throws -> EventLoadResult
     func append(_ event: WorkEvent) throws
+    func replaceAll(with events: [WorkEvent]) throws
 }
 
 struct PersistencePaths {
@@ -42,22 +48,45 @@ final class JSONLinesEventStore: WorkEventStore {
         self.decoder = decoder
     }
 
-    func loadEvents() throws -> [WorkEvent] {
+    func loadEvents() throws -> EventLoadResult {
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
-            return []
+            return EventLoadResult(events: [], warningMessage: nil)
         }
 
         let data = try Data(contentsOf: fileURL)
         guard !data.isEmpty else {
-            return []
+            return EventLoadResult(events: [], warningMessage: nil)
         }
 
-        return try String(decoding: data, as: UTF8.self)
-            .split(whereSeparator: \.isNewline)
-            .map { line in
-                try decoder.decode(WorkEvent.self, from: Data(line.utf8))
+        let lines = String(decoding: data, as: UTF8.self).split(whereSeparator: \.isNewline)
+        var validEvents: [WorkEvent] = []
+        var hasCorruptedLines = false
+
+        for line in lines {
+            do {
+                validEvents.append(try decoder.decode(WorkEvent.self, from: Data(line.utf8)))
+            } catch {
+                hasCorruptedLines = true
             }
-            .sorted(by: WorkEvent.sortAscending)
+        }
+
+        validEvents.sort(by: WorkEvent.sortAscending)
+
+        guard hasCorruptedLines else {
+            return EventLoadResult(events: validEvents, warningMessage: nil)
+        }
+
+        let warningMessage: String
+        do {
+            let backupURL = backupURLForCorruptedFile()
+            try FileManager.default.copyItem(at: fileURL, to: backupURL)
+            try replaceAll(with: validEvents)
+            warningMessage = "检测到损坏记录，已跳过异常行并备份原文件。"
+        } catch {
+            warningMessage = "检测到损坏记录，已跳过异常行，但原文件备份失败：\(error.localizedDescription)"
+        }
+
+        return EventLoadResult(events: validEvents, warningMessage: warningMessage)
     }
 
     func append(_ event: WorkEvent) throws {
@@ -78,9 +107,32 @@ final class JSONLinesEventStore: WorkEventStore {
         }
     }
 
+    func replaceAll(with events: [WorkEvent]) throws {
+        try ensureParentDirectoryExists()
+        let data = try serializedData(for: events)
+        try data.write(to: fileURL, options: .atomic)
+    }
+
     private func ensureParentDirectoryExists() throws {
         let directory = fileURL.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    }
+
+    private func serializedData(for events: [WorkEvent]) throws -> Data {
+        var data = Data()
+        for event in events.sorted(by: WorkEvent.sortAscending) {
+            var line = try encoder.encode(event)
+            line.append(0x0A)
+            data.append(line)
+        }
+        return data
+    }
+
+    private func backupURLForCorruptedFile() -> URL {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withDashSeparatorInDate, .withColonSeparatorInTime]
+        let timestamp = formatter.string(from: Date()).replacingOccurrences(of: ":", with: "-")
+        return fileURL.deletingPathExtension().appendingPathExtension("corrupted-\(timestamp).jsonl")
     }
 }
 
