@@ -1,0 +1,19 @@
+{
+  "": {
+    "swift-dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/master.swiftdeps"
+  },
+  "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/ReportServiceTests.swift": {
+    "dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.d",
+    "object": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.swift.o",
+    "swiftmodule": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.swiftdeps",
+    "diagnostics": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/ReportServiceTests.dia"
+  },
+  "/Users/ihrr/Code/python/MVP/Man-hour calculator/Tests/ManHourTrackerTests/SessionControllerTests.swift": {
+    "dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/SessionControllerTests.d",
+    "object": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/SessionControllerTests.swift.o",
+    "swiftmodule": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/SessionControllerTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/SessionControllerTests.swiftdeps",
+    "diagnostics": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTrackerTests.build/SessionControllerTests.dia"
+  }
+}
