@@ -13,9 +13,33 @@ struct SettingsView: View {
                         set: { appModel.setLaunchAtLogin($0) }
                     )
                 )
+                .disabled(!appModel.loginItemService.isInstalledInApplications)
+
                 Text(appModel.loginItemService.statusDescription)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+
+                Text("当前应用位置：\(appModel.loginItemService.currentAppLocationDescription)")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+
+                if !appModel.loginItemService.isInstalledInApplications {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("开机自启通常要求应用从“应用程序”目录运行。")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+
+                        Button("安装到“应用程序”并重新打开") {
+                            appModel.installAppToApplications()
+                        }
+                    }
+                }
+
+                if appModel.loginItemService.status == .requiresApproval {
+                    Button("打开系统设置进行批准") {
+                        appModel.openLoginApprovalSettings()
+                    }
+                }
             }
 
             Section("快捷键") {

@@ -78,6 +78,18 @@ final class AppModel: WorkCommandHandling {
         }
     }
 
+    func installAppToApplications() {
+        do {
+            try loginItemService.installToApplicationsAndRelaunch()
+        } catch {
+            loginItemService.lastErrorMessage = error.localizedDescription
+        }
+    }
+
+    func openLoginApprovalSettings() {
+        loginItemService.openApprovalSettings()
+    }
+
     func updateShortcut(_ transform: (inout KeyboardShortcut) -> Void) {
         var nextShortcut = hotkeyService.shortcut
         transform(&nextShortcut)

@@ -5,18 +5,22 @@ import SwiftUI
 @MainActor
 final class StatusItemController: NSObject {
     private let appModel: AppModel
+    private let openSettingsAction: () -> Void
     private let statusItem: NSStatusItem
     private let popover: NSPopover
     private let hostingController: NSHostingController<MenuBarRootView>
+    private var feedbackTask: Task<Void, Never>?
+    private var isShowingClickFeedback = false
 
-    init(appModel: AppModel) {
+    init(appModel: AppModel, openSettingsAction: @escaping () -> Void) {
         self.appModel = appModel
+        self.openSettingsAction = openSettingsAction
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         self.popover = NSPopover()
         self.hostingController = NSHostingController(
             rootView: MenuBarRootView(
                 appModel: appModel,
-                openSettingsAction: StatusItemController.openSettingsWindow
+                openSettingsAction: openSettingsAction
             )
         )
 
@@ -68,8 +72,17 @@ final class StatusItemController: NSObject {
             .withSymbolConfiguration(configuration)
 
         button.image = image
-        button.contentTintColor = appModel.sessionController.isRunning ? .systemGreen : .secondaryLabelColor
+        button.contentTintColor = effectiveTintColor
+        button.alphaValue = isShowingClickFeedback ? 0.78 : 1
         button.toolTip = appModel.sessionController.isRunning ? "左击结束本段，右击查看详情" : "左击开始计时，右击查看详情"
+    }
+
+    private var effectiveTintColor: NSColor {
+        if isShowingClickFeedback {
+            return appModel.sessionController.isRunning ? .systemGreen : .labelColor
+        }
+
+        return appModel.sessionController.isRunning ? .systemGreen : .secondaryLabelColor
     }
 
     @objc
@@ -87,6 +100,7 @@ final class StatusItemController: NSObject {
                 popover.performClose(nil)
             }
             toggleWorkSession()
+            flashStatusItem()
         default:
             break
         }
@@ -106,8 +120,19 @@ final class StatusItemController: NSObject {
         appModel.handle(.toggle, source: .menu)
     }
 
-    private static func openSettingsWindow() {
-        NSApp.activate(ignoringOtherApps: true)
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+    private func flashStatusItem() {
+        feedbackTask?.cancel()
+        isShowingClickFeedback = true
+        updateStatusItemAppearance()
+
+        feedbackTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(160))
+            guard let self else {
+                return
+            }
+
+            self.isShowingClickFeedback = false
+            self.updateStatusItemAppearance()
+        }
     }
 }
