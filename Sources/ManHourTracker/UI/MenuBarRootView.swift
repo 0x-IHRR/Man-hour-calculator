@@ -2,7 +2,9 @@ import AppKit
 import SwiftUI
 
 struct MenuBarRootView: View {
-    let appModel: AppModel
+    @Bindable var appModel: AppModel
+    @Environment(\.openSettings) private var openSettings
+    @State private var displayNow = Date()
     private let panelWidth: CGFloat = 320
     private let panelMaxHeight: CGFloat = 440
 
@@ -32,6 +34,17 @@ struct MenuBarRootView: View {
                 endPoint: .bottomTrailing
             )
         )
+        .task(id: appModel.sessionController.isRunning) {
+            guard appModel.sessionController.isRunning else {
+                displayNow = Date()
+                return
+            }
+
+            while appModel.sessionController.isRunning, !Task.isCancelled {
+                displayNow = Date()
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
     }
 
     private var headerCard: some View {
@@ -40,7 +53,7 @@ struct MenuBarRootView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("工时记录")
                         .font(.system(size: 16, weight: .semibold))
-                    Text(appModel.isRunning ? "正在记录当前工时" : "当前处于空闲状态")
+                    Text(appModel.sessionController.isRunning ? "正在记录当前工时" : "当前处于空闲状态")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
@@ -54,15 +67,15 @@ struct MenuBarRootView: View {
                 Text(elapsedText)
                     .font(.system(size: 24, weight: .bold, design: .rounded))
                     .monospacedDigit()
-                Text(appModel.isRunning ? "当前会话进行中，菜单再次打开时会刷新时长" : "准备开始今天的下一段工作")
+                Text(appModel.sessionController.isRunning ? "当前会话进行中，面板打开时会实时刷新" : "准备开始今天的下一段工作")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
             }
 
             Button(action: toggleFromMenu) {
                 HStack {
-                    Image(systemName: appModel.isRunning ? "stop.circle.fill" : "play.circle.fill")
-                    Text(appModel.isRunning ? "结束工作" : "开始工作")
+                    Image(systemName: appModel.sessionController.isRunning ? "stop.circle.fill" : "play.circle.fill")
+                    Text(appModel.sessionController.isRunning ? "结束工作" : "开始工作")
                 }
                 .frame(maxWidth: .infinity)
             }
@@ -76,16 +89,16 @@ struct MenuBarRootView: View {
     private var statusBadge: some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(appModel.isRunning ? Color.green : Color.gray.opacity(0.5))
+                .fill(appModel.sessionController.isRunning ? Color.green : Color.gray.opacity(0.5))
                 .frame(width: 8, height: 8)
-            Text(appModel.isRunning ? "计时中" : "空闲")
+            Text(appModel.sessionController.isRunning ? "计时中" : "空闲")
                 .font(.system(size: 11, weight: .semibold))
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
         .background(
             Capsule(style: .continuous)
-                .fill(appModel.isRunning ? Color.green.opacity(0.14) : Color.gray.opacity(0.14))
+                .fill(appModel.sessionController.isRunning ? Color.green.opacity(0.14) : Color.gray.opacity(0.14))
         )
     }
 
@@ -128,9 +141,13 @@ struct MenuBarRootView: View {
 
     private var footerActions: some View {
         HStack {
-            SettingsLink {
+            Button {
+                openSettings()
+                NSApp.activate(ignoringOtherApps: true)
+            } label: {
                 Label("设置", systemImage: "gearshape")
             }
+            .buttonStyle(.plain)
 
             Spacer()
 
@@ -142,11 +159,11 @@ struct MenuBarRootView: View {
     }
 
     private var elapsedText: String {
-        guard let currentSessionStart = appModel.currentSessionStart else {
+        guard let currentSessionStart = appModel.sessionController.currentSessionStart else {
             return "未开始"
         }
 
-        return DurationText.long(Date().timeIntervalSince(currentSessionStart))
+        return DurationText.live(displayNow.timeIntervalSince(currentSessionStart))
     }
 
     private func toggleFromMenu() {

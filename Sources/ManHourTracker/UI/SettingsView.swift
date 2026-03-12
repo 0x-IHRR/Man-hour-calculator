@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    let appModel: AppModel
+    @Bindable var appModel: AppModel
 
     var body: some View {
         Form {
