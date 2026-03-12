@@ -169,9 +169,14 @@ final class HotkeyService {
             return
         }
 
-        shortcut = newShortcut
-        shortcutStore.save(newShortcut)
-        registerToggleShortcut()
+        do {
+            try register(newShortcut)
+            shortcut = newShortcut
+            shortcutStore.save(newShortcut)
+            lastErrorMessage = nil
+        } catch {
+            lastErrorMessage = error.localizedDescription
+        }
     }
 
     deinit {
