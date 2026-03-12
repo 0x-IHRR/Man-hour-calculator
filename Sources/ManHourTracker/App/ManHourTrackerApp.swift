@@ -4,25 +4,23 @@ import SwiftUI
 @main
 struct ManHourTrackerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var appModel = AppModel()
 
     var body: some Scene {
-        MenuBarExtra {
-            MenuBarRootView(appModel: appModel)
-        } label: {
-            StatusMenuBarLabel(appModel: appModel)
-        }
-        .menuBarExtraStyle(.window)
-
         Settings {
-            SettingsView(appModel: appModel)
+            SettingsView(appModel: appDelegate.appModel)
                 .frame(width: 440)
         }
     }
 }
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    let appModel = AppModel()
+
+    private var statusItemController: StatusItemController?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        statusItemController = StatusItemController(appModel: appModel)
     }
 }

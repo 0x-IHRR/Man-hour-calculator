@@ -3,6 +3,7 @@ import SwiftUI
 struct WeeklySummaryView: View {
     let summary: WeeklySummary
     @State private var isExpanded = false
+    @State private var isHeaderHovered = false
 
     private var visibleBuckets: [DailyBucket] {
         summary.dailyBuckets.filter { !$0.segments.isEmpty || $0.totalDuration > 0 }
@@ -11,9 +12,7 @@ struct WeeklySummaryView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Button {
-                withAnimation(.easeInOut(duration: 0.18)) {
-                    isExpanded.toggle()
-                }
+                isExpanded.toggle()
             } label: {
                 HStack(alignment: .center, spacing: 8) {
                     Text("本周")
@@ -26,11 +25,24 @@ struct WeeklySummaryView: View {
                         .monospacedDigit()
 
                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(.secondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 2)
+                .padding(.vertical, 6)
+                .contentShape(Rectangle())
+                .background(
+                    Color.white.opacity(isHeaderHovered ? 0.12 : 0),
+                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                )
             }
             .buttonStyle(.plain)
+            .scaleEffect(isHeaderHovered ? 1.01 : 1)
+            .animation(.easeOut(duration: 0.12), value: isHeaderHovered)
+            .onHover { isHovered in
+                isHeaderHovered = isHovered
+            }
 
             if isExpanded {
                 if visibleBuckets.isEmpty {

@@ -16,6 +16,13 @@
     "swift-dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/ManHourTrackerApp.swiftdeps",
     "diagnostics": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/ManHourTrackerApp.dia"
   },
+  "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/StatusItemController.swift": {
+    "dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.d",
+    "object": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.swift.o",
+    "swiftmodule": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController~partial.swiftmodule",
+    "swift-dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.swiftdeps",
+    "diagnostics": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.dia"
+  },
   "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Domain/WorkModels.swift": {
     "dependencies": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/WorkModels.d",
     "object": "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/WorkModels.swift.o",

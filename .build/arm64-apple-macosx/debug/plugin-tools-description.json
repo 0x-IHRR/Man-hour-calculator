@@ -36,6 +36,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/StatusItemController.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Domain/WorkModels.swift"
         },
         {
@@ -101,6 +105,7 @@
       "objects" : [
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/AppModel.swift.o",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/ManHourTrackerApp.swift.o",
+        "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.swift.o",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/WorkModels.swift.o",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/JSONLinesEventStore.swift.o",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/HotkeyService.swift.o",
@@ -182,6 +187,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/WorkModels.swift.o"
         },
         {
@@ -241,6 +250,7 @@
       "sources" : [
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/AppModel.swift",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/ManHourTrackerApp.swift",
+        "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/StatusItemController.swift",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Domain/WorkModels.swift",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Infrastructure/JSONLinesEventStore.swift",
         "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Services/HotkeyService.swift",
@@ -493,6 +503,7 @@
       "-c",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/AppModel.swift",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/ManHourTrackerApp.swift",
+      "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/StatusItemController.swift",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Domain/WorkModels.swift",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Infrastructure/JSONLinesEventStore.swift",
       "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Services/HotkeyService.swift",
@@ -763,6 +774,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/StatusItemController.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Domain/WorkModels.swift"
         },
         {
@@ -873,6 +888,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusMenuBarLabel.swift.o"
         },
         {
@@ -954,6 +973,10 @@
         {
           "kind" : "file",
           "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/SettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/ihrr/Code/python/MVP/Man-hour calculator/.build/arm64-apple-macosx/debug/ManHourTracker.build/StatusItemController.swift.o"
         },
         {
           "kind" : "file",

@@ -1,5 +1,6 @@
 '/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/AppModel.swift'
 '/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/ManHourTrackerApp.swift'
+'/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/App/StatusItemController.swift'
 '/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Domain/WorkModels.swift'
 '/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Infrastructure/JSONLinesEventStore.swift'
 '/Users/ihrr/Code/python/MVP/Man-hour calculator/Sources/ManHourTracker/Services/HotkeyService.swift'

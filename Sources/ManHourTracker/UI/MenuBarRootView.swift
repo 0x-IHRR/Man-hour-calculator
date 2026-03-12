@@ -3,8 +3,12 @@ import SwiftUI
 
 struct MenuBarRootView: View {
     @Bindable var appModel: AppModel
-    @Environment(\.openSettings) private var openSettings
+    let openSettingsAction: () -> Void
     @State private var displayNow = Date()
+    @State private var isPrimaryActionHovered = false
+    @State private var isSettingsHovered = false
+    @State private var isUndoHovered = false
+    @State private var isQuitHovered = false
     private let panelWidth: CGFloat = 320
     private let panelMaxHeight: CGFloat = 440
 
@@ -34,8 +38,10 @@ struct MenuBarRootView: View {
                 }
                 .padding(12)
             }
+            .frame(maxHeight: panelMaxHeight)
         }
-        .frame(width: panelWidth, height: panelMaxHeight, alignment: .top)
+        .frame(width: panelWidth, alignment: .top)
+        .fixedSize(horizontal: false, vertical: true)
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.34), lineWidth: 1)
@@ -74,10 +80,24 @@ struct MenuBarRootView: View {
                     Image(systemName: appModel.sessionController.isRunning ? "stop.circle.fill" : "play.circle.fill")
                     Text(appModel.sessionController.isRunning ? "结束工作" : "开始工作")
                 }
-                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.small)
+            .buttonStyle(.plain)
+            .background(
+                Color.white.opacity(isPrimaryActionHovered ? 0.22 : 0.12),
+                in: Capsule(style: .continuous)
+            )
+            .overlay(
+                Capsule(style: .continuous)
+                    .strokeBorder(Color.white.opacity(isPrimaryActionHovered ? 0.42 : 0.30), lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(isPrimaryActionHovered ? 0.12 : 0.04), radius: isPrimaryActionHovered ? 10 : 4, y: isPrimaryActionHovered ? 4 : 1)
+            .scaleEffect(isPrimaryActionHovered ? 1.015 : 1)
+            .animation(.easeOut(duration: 0.14), value: isPrimaryActionHovered)
+            .onHover { isHovered in
+                isPrimaryActionHovered = isHovered
+            }
         }
         .padding(12)
         .background(
@@ -130,28 +150,72 @@ struct MenuBarRootView: View {
     }
 
     private var footerActions: some View {
-        HStack(spacing: 12) {
-            Button {
-                openSettings()
-                NSApp.activate(ignoringOtherApps: true)
-            } label: {
-                Label("设置", systemImage: "gearshape")
+        HStack(spacing: 8) {
+            footerIconButton(
+                systemImage: "gearshape",
+                helpText: "设置",
+                isHovered: isSettingsHovered
+            ) {
+                openSettingsAction()
+            } onHover: { isHovered in
+                isSettingsHovered = isHovered
             }
-            .buttonStyle(.plain)
 
             Spacer()
 
-            Button("撤销") {
+            footerIconButton(
+                systemImage: "arrow.uturn.backward",
+                helpText: "撤销",
+                isEnabled: appModel.sessionController.canUndoLastEvent,
+                isHovered: isUndoHovered
+            ) {
                 appModel.undoLastAction()
+            } onHover: { isHovered in
+                isUndoHovered = isHovered
             }
-            .buttonStyle(.plain)
-            .disabled(!appModel.sessionController.canUndoLastEvent)
 
-            Button("退出") {
+            footerIconButton(
+                systemImage: "power",
+                helpText: "退出",
+                isHovered: isQuitHovered
+            ) {
                 NSApp.terminate(nil)
+            } onHover: { isHovered in
+                isQuitHovered = isHovered
             }
         }
-        .font(.system(size: 11, weight: .medium))
+    }
+
+    private func footerIconButton(
+        systemImage: String,
+        helpText: String,
+        isEnabled: Bool = true,
+        isHovered: Bool,
+        action: @escaping () -> Void,
+        onHover: @escaping (Bool) -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
+                .font(.system(size: 12, weight: .semibold))
+                .frame(width: 28, height: 24)
+                .background(
+                    Color.white.opacity(
+                        isEnabled
+                        ? (isHovered ? 0.26 : 0.16)
+                        : 0.08
+                    ),
+                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                )
+        }
+        .buttonStyle(.plain)
+        .help(helpText)
+        .foregroundStyle(isEnabled ? .primary : .secondary)
+        .opacity(isEnabled ? 1 : 0.45)
+        .scaleEffect(isEnabled && isHovered ? 1.04 : 1)
+        .shadow(color: Color.black.opacity(isEnabled && isHovered ? 0.10 : 0), radius: 8, y: 3)
+        .animation(.easeOut(duration: 0.12), value: isHovered)
+        .onHover(perform: onHover)
+        .disabled(!isEnabled)
     }
 
     private var elapsedText: String {
