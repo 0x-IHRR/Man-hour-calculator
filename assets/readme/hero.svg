@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img">
+  <title>Man Hour Tracker</title>
+  <desc>菜单栏上的一小段工时，左键开始，左键结束。</desc>
+  <rect width="1200" height="460" rx="28" fill="#f6f1e7"/>
+  <g transform="translate(740,120)">
+      <rect x="20" y="40" width="320" height="64" rx="14" fill="#1a1a1a"/>
+      <circle cx="58" cy="72" r="10" fill="#e8a838"/>
+      <rect x="84" y="62" width="120" height="20" rx="6" fill="#f6f1e7"/>
+      <rect x="40" y="140" width="280" height="120" rx="16" fill="#fffaf3" stroke="#e8a838" stroke-width="4"/>
+      <text x="64" y="190" fill="#1a1a1a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28">09:10 → 18:40</text>
+      <text x="64" y="230" fill="#5c5346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22">本周还在加总</text>
+    </g>
+  <text x="72" y="168" fill="#1a1a1a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="700">今天从几点干到几点</text>
+  <text x="72" y="230" fill="#5c5346" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26">菜单栏里点一下开始，再点一下结束。</text>
+  <rect x="72" y="268" width="84" height="8" rx="4" fill="#e8a838"/>
+</svg>
